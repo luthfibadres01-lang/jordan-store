@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordan Store - Authentic Jordan Shoes</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --red: #CC0000;
+            --white: #FFFFFF;
+            --gray: #333333;
+            --light-gray: #F5F5F5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--gray);
+            overflow-x: hidden;
+        }
+
+        /* Header/Navbar */
+        header {
+            background: var(--black);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--red);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--red);
+        }
+
+        .cart-icon {
+            position: relative;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--red);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--black) 0%, var(--red) 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            background: var(--white);
+            color: var(--black);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            background: var(--red);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(204,0,0,0.3);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 100px 2rem 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--black);
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--black);
+            background: transparent;
+            color: var(--black);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--red);
+            color: var(--white);
+            border-color: var(--red);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* Product Detail */
+        .product-detail {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .detail-content h1 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: var(--red);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .sizes {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .size-btn {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid var(--gray);
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .size-btn.active {
+            background: var(--red);
+            color: var(--white);
+            border-color: var(--red);
+        }
+
+        .buy-now {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-now:hover {
+            background: var(--black);
+            transform: translateY(-3px);
+        }
+
+        /* Cart */
+        .cart {
+            padding: 100px 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 1rem;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .cart-total {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .total-price {
+            font-size: 2rem;
+            color: var(--red);
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        /* About & Contact */
+        .about, .contact {
+            padding: 100px 2rem;
+            text-align: center;
+            background: var(--light-gray);
+        }
+
+        .about-content, .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2, .contact h2 {
+            font-size: 2.5rem;
+            color: var(--black);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--red);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--black);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .detail-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .detail-image {
+                height: 300px;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo" onclick="showSection('home')">Jordan Store</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('products')">Produk</a></li>
+                <li><a href="#" onclick="showSection('about')">Tentang</a></li>
+                <li><a href="#" onclick="showSection('contact')">Kontak</a></li>
+            </ul>
+            <div class="cart-icon" onclick="showSection('cart')">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home/Hero -->
+    <section id="home" class="hero active">
+        <div class="hero-content">
+            <h1>Koleksi Sepatu Jordan Original</h1>
+            <p>Stylish, Authentic, dan Terpercaya</p>
+            <a href="#" class="cta-button" onclick="showSection('products')">Lihat Produk</a>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="products-section">
+        <h2 class="section-title">Our Collection</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="high">High</button>
+            <button class="filter-btn" data-filter="mid">Mid</button>
+            <button class="filter-btn" data-filter="low">Low</button>
+            <button class="filter-btn" data-filter="price-low">Harga Terendah</button>
+            <button class="filter-btn" data-filter="price-high">Harga Tertinggi</button>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be populated by JS -->
+        </div>
+    </section>
+
+    <!-- Product Detail -->
+    <section id="product-detail" class="product-detail">
+        <div class="detail-container">
+            <img id="detailImage" class="detail-image" src="" alt="">
+            <div class="detail-content">
+                <h1 id="detailName"></h1>
+                <div id="detailPrice" class="detail-price"></div>
+                <p id="detailDesc"></p>
+                <div class="sizes">
+                    <button class="size-btn" data-size="39">39</button>
+                    <button class="size-btn" data-size="40">40</button>
+                    <button class="size-btn" data-size="41">41</button>
+                    <button class="size-btn active" data-size="42">42</button>
+                    <button class="size-btn" data-size="43">43</button>
+                    <button class="size-btn" data-size="44">44</button>
+                </div>
+                <button class="buy-now" onclick="addToCartFromDetail()">Beli Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart -->
+    <section id="cart" class="cart">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Keranjang Belanja</h2>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <div class="total-price" id="cartTotal">Rp 0</div>
+            <button class="buy-now" onclick="checkout()" style="max-width: 300px;">Checkout</button>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>Tentang Jordan Store</h2>
+            <p>Kami adalah toko resmi yang menjual sepatu Jordan original 100% authentic. Setiap produk telah melalui quality check ketat untuk memastikan kepuasan pelanggan. Dengan koleksi terlengkap dan harga kompetitif, Jordan Store adalah pilihan utama para sneakerhead di Indonesia.</p>
+            <p style="margin-top: 1rem; font-weight: bold; color: var(--red);">Authentic Guaranteed • Fast Shipping • Best Price</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <h2>Hubungi Kami</h2>
+            <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> 0812-3456-7890</p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> hello@jordanstore.id</p>
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Alamat:</strong> Jl. Sneaker No. 23, Jakarta Selatan</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2024 Jordan Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Data Products
+        const products = [
+            {
+                id: 1,
+                name: "Air Jordan 1 Retro High OG",
+                price: 2850000,
+                image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400&h=300&fit=crop",
+                category: "high",
+                desc: "Air Jordan 1 Retro High OG dengan desain klasik yang timeless. Material premium dengan kualitas terbaik."
+            },
+            {
+                id: 2,
+                name: "Air Jordan 4 Retro",
+                price: 2390000,
+                image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400&h=300&fit=crop",
+                category: "high",
+                desc: "Jordan 4 Retro dengan teknologi cushioning canggih untuk kenyamanan maksimal."
+            },
+            {
+                id: 3,
+                name: "Air Jordan 11 Low",
+                price: 1980000,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop",
+                category: "low",
+                desc: "Jordan 11 Low yang stylish untuk gaya casual sehari-hari."
+            },
+            {
+                id: 4,
+                name: "Air Jordan 3 Retro",
+                price: 2650000,
+                image: "https://images.unsplash.com/photo-1541781774459-bb2af79d209d?w=400&h=300&fit=crop",
+                category: "high",
+                desc: "Jordan 3 Retro dengan elephant print ikonik yang legendaris."
+            },
+            {
+                id: 5,
+                name: "Air Jordan 1 Mid",
+                price: 1790000,
+                image: "https://images.unsplash.com/photo-1592899677979-7611c219a500?w=400&h=300&fit=crop",
+                category: "mid",
+                desc: "Jordan 1 Mid dengan desain versatile untuk berbagai occasion."
+            },
+            {
+                id: 6,
+                name: "Air Jordan 5 Retro",
+                price: 2450000,
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop",
+                category: "high",
+                desc: "Jordan 5 Retro dengan reflective tongue yang premium."
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+        let selectedSize = 42;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateCartCount();
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.style.display = 'block';
+                targetSection.classList.add('active');
+            }
+            
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Products
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            let filteredProducts = [...products];
+
+            if (filter !== 'all') {
+                if (filter === 'price-low') {
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                } else if (filter === 'price-high') {
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                } else {
+                    filteredProducts = products.filter(p => p.category === filter);
+                }
+            }
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">Rp ${formatPrice(product.price)}</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Tambah Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID').format(price);
+        }
+
+        // Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderProducts(currentFilter);
+            });
+        });
+
+        // Product Detail
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('detailImage').src = product.image;
+                document.getElementById('detailName').textContent = product.name;
+                document.getElementById('detailPrice').textContent = `Rp ${formatPrice(product.price)}`;
+                document.getElementById('detailDesc').textContent = product.desc;
+                showSection('product-detail');
+            }
+        }
+
+        // Size selection
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedSize = parseInt(btn.dataset.size);
+            });
+        });
+
+        // Cart Functions
+        function addToCart(productId, fromDetail = false) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const cartItem = {
+                ...product,
+                size: fromDetail ? selectedSize : 42,
+                quantity: 1
+            };
+
+            const existingItem = cart.find(item => 
+                item.id === cartItem.id && item.size === cartItem.size
+            );
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push(cartItem);
+            }
+
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function addToCartFromDetail() {
+            const productId = products.find(p => 
+                p.name === document.getElementById('detailName').textContent
+            )?.id;
+            if (productId) {
+                addToCart(productId, true);
+                alert('Ditambahkan ke keranjang!');
+            }
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: var(--gray);">Keranjang kosong</p>';
+                document.getElementById('cartTotal').textContent = 'Rp 0';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info" style="flex: 1;">
+                        <h4>${item.name}</h4>
+                        <p>Ukuran: ${item.size} | Rp ${formatPrice(item.price)} x ${item.quantity}</p>
+                    </div>
+                    <div style="font-weight: bold; color: var(--red);">
+                        Rp ${formatPrice(item.price * item.quantity)}
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = `Rp ${formatPrice(total)}`;
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong!');
+                return;
+            }
+            alert('Redirect ke WhatsApp untuk checkout...\nTotal: ' + document.getElementById('cartTotal').textContent);
+            window.open('https://wa.me/6281234567890?text=Saya%20ingin%20checkout%20sepatu%20Jordan%0A' + 
+                       cart.map(item => `${item.name} (Uk ${item.size}) x${item.quantity}`).join('%0A') +
+                       `%0ATotal:%20${document.getElementById('cartTotal').textContent}`, '_blank');
+        }
+
+        // Show home by default
+        showSection('home');
+    </script>
+</body>
+</html>
